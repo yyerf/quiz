@@ -10,6 +10,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Particle Background -->
+    <div id="tsparticles" aria-hidden="true"></div>
+    
     <div class="laboratory-bg">
         <div class="grid-pattern"></div>
         <div class="floating-molecules">
@@ -25,14 +28,33 @@
         <div class="logo-section">
             <div class="lab-logo">🔬</div>
             <h1 class="lab-title">Bio-Lab Research Quiz</h1>
-            <p class="lab-subtitle">Scientific Assessment Platform v2.1</p>
         </div>
-        <div class="status-indicators">
-            <div class="indicator active">
-                <span class="dot"></span>
-                <span>System Online</span>
+        <div class="header-right">
+            <div class="status-indicators">
+                <div class="indicator active">
+                    <span class="dot" aria-hidden="true"></span>
+                    <span>System Online</span>
+                </div>
+                <div class="lab-time" id="lab-time" aria-label="Current system time"></div>
             </div>
-            <div class="lab-time" id="lab-time"></div>
+            <div class="control-bar" role="group" aria-label="Interface controls">
+                <button id="theme-toggle" class="icon-btn" aria-pressed="false" aria-label="Toggle dark mode">
+                    <span class="icon" id="theme-icon">🌙</span>
+                </button>
+                <button id="sound-toggle" class="icon-btn" aria-pressed="false" aria-label="Toggle sound effects">
+                    <span class="icon" id="sound-icon">🔊</span>
+                </button>
+                <div class="music-wrapper" aria-label="Study music controls">
+                    <button id="music-toggle" class="icon-btn" aria-pressed="false" aria-label="Toggle background study music">
+                        <span class="icon" id="music-icon">🎵</span>
+                    </button>
+                    <label class="visually-hidden" for="music-volume">Music volume</label>
+                    <input type="range" id="music-volume" min="0" max="1" step="0.01" value="0.4" aria-label="Background music volume" />
+                </div>
+                <button id="reset-progress" class="icon-btn" aria-label="Reset saved progress">
+                    <span class="icon" title="Reset Progress">♻️</span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -46,6 +68,7 @@
                 <div class="lab-score">
                     <div class="score-label">Research Points</div>
                     <div class="score-value" id="score-text">0</div>
+                    <div class="score-meta" id="persistent-high" aria-label="Highest score recorded"></div>
                 </div>
             </div>
             
@@ -109,8 +132,101 @@
                 <span class="toast-message"></span>
             </div>
         </div>
+    <div id="aria-live-region" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
     </main>
     
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.9.3/tsparticles.bundle.min.js"></script>
+    <script>
+        // Initialize particles with theme-aware configuration
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.tsParticles) {
+                function initParticles() {
+                    const isDark = document.body.classList.contains('dark');
+                    
+                    tsParticles.load("tsparticles", {
+                        fpsLimit: 60,
+                        background: {
+                            color: { value: "transparent" }
+                        },
+                        interactivity: {
+                            events: {
+                                onHover: {
+                                    enable: true,
+                                    mode: "repulse"
+                                },
+                                resize: true
+                            },
+                            modes: {
+                                repulse: {
+                                    distance: 120,
+                                    duration: 0.4
+                                }
+                            }
+                        },
+                        particles: {
+                            color: {
+                                value: isDark ? "#60a5fa" : "#ffffff"
+                            },
+                            links: {
+                                color: isDark ? "#3b82f6" : "#00e5ff",
+                                distance: 150,
+                                enable: true,
+                                opacity: isDark ? 0.3 : 0.4,
+                                width: 1
+                            },
+                            collisions: {
+                                enable: true
+                            },
+                            move: {
+                                direction: "none",
+                                enable: true,
+                                outModes: {
+                                    default: "bounce"
+                                },
+                                random: false,
+                                speed: 0.8,
+                                straight: false
+                            },
+                            number: {
+                                density: {
+                                    enable: true,
+                                    area: 800
+                                },
+                                value: 70
+                            },
+                            opacity: {
+                                value: isDark ? 0.4 : 0.5
+                            },
+                            shape: {
+                                type: "circle"
+                            },
+                            size: {
+                                value: {
+                                    min: 1,
+                                    max: 3
+                                }
+                            }
+                        },
+                        detectRetina: true
+                    });
+                }
+
+                // Initial load
+                initParticles();
+
+                // Listen for theme changes and reinitialize particles
+                const observer = new MutationObserver((mutations) => {
+                    mutations.forEach((mutation) => {
+                        if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                            setTimeout(() => initParticles(), 100);
+                        }
+                    });
+                });
+                
+                observer.observe(document.body, { attributes: true });
+            }
+        });
+    </script>
     <script src="script.js"></script>
 </body>
 </html>
