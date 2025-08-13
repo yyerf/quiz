@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio-Lab Research Quiz | Scientific Assessment Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="laboratory-bg">
+        <div class="grid-pattern"></div>
+        <div class="floating-molecules">
+            <div class="molecule molecule-1">⚛️</div>
+            <div class="molecule molecule-2">🧬</div>
+            <div class="molecule molecule-3">🔬</div>
+            <div class="molecule molecule-4">⚛️</div>
+            <div class="molecule molecule-5">🧪</div>
+        </div>
+    </div>
+    
+    <header class="lab-header">
+        <div class="logo-section">
+            <div class="lab-logo">🔬</div>
+            <h1 class="lab-title">Bio-Lab Research Quiz</h1>
+            <p class="lab-subtitle">Scientific Assessment Platform v2.1</p>
+        </div>
+        <div class="status-indicators">
+            <div class="indicator active">
+                <span class="dot"></span>
+                <span>System Online</span>
+            </div>
+            <div class="lab-time" id="lab-time"></div>
+        </div>
+    </header>
+
+    <main class="quiz-container">
+        <div id="quiz-content" class="quiz-panel">
+            <div class="experiment-header">
+                <div class="experiment-info">
+                    <h2>Research Assessment</h2>
+                    <div class="specimen-id">Specimen ID: <span class="specimen-code" id="specimen-code">QUIZ-001</span></div>
+                </div>
+                <div class="lab-score">
+                    <div class="score-label">Research Points</div>
+                    <div class="score-value" id="score-text">0</div>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Analysis Progress</span>
+                    <span id="progress-text">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-bar" id="progress-bar">
+                        <div class="progress-glow"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question-panel">
+                <div class="question-header">
+                    <div class="question-icon">🧪</div>
+                    <div class="question-meta">
+                        <span class="question-number">Question <span id="question-number">1</span></span>
+                        <span class="question-category">Scientific Assessment</span>
+                    </div>
+                </div>
+                <h3 id="question-text" class="question-text">Initializing research protocol...</h3>
+            </div>
+            
+            <div id="options-container" class="options-grid">
+                <!-- Options will be dynamically inserted here -->
+            </div>
+        </div>
+        
+        <div id="results-container" class="results-panel" style="display: none;">
+            <div class="results-animation">
+                <div class="success-icon">🎯</div>
+                <h2 class="results-title">Research Complete!</h2>
+                <div class="results-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="final-score-num">0</div>
+                        <div class="stat-label">Correct Answers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="accuracy-percent">0%</div>
+                        <div class="stat-label">Accuracy Rate</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="research-grade">-</div>
+                        <div class="stat-label">Research Grade</div>
+                    </div>
+                </div>
+                <p id="final-score" class="final-message"></p>
+                <button id="restart-btn" class="lab-button primary">
+                    <span class="button-icon">🔄</span>
+                    New Research Session
+                </button>
+            </div>
+        </div>
+        
+        <div id="feedback-toast" class="feedback-toast">
+            <div class="toast-content">
+                <span class="toast-icon"></span>
+                <span class="toast-message"></span>
+            </div>
+        </div>
+    </main>
+    
+    <script src="script.js"></script>
+</body>
+</html>
